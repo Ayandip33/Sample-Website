@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ShopSimple — E-Commerce Demo</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <h1 class="logo">🛍️ ShopSimple</h1>
+    <input id="searchInput" type="text" placeholder="Search products..." />
+    <button id="cartBtn" class="cart-btn">
+      🛒 Cart <span id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- Category filters -->
+  <div class="categories" id="categories"></div>
+
+  <!-- Product listing view -->
+  <section id="productView">
+    <h2>Products</h2>
+    <div id="productGrid" class="grid"></div>
+  </section>
+
+  <!-- Single product detail view -->
+  <section id="detailView" class="hidden">
+    <button class="back-btn" onclick="showProducts()">← Back to products</button>
+    <div id="productDetail"></div>
+    <h3>You might also like</h3>
+    <div id="recGrid" class="grid"></div>
+  </section>
+</main>
+
+<!-- Cart sidebar -->
+<div id="cartOverlay" class="overlay hidden" onclick="closeCart(event)">
+  <aside id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button onclick="closeCart()">✕</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: $<span id="cartTotal">0.00</span></div>
+      <button id="checkoutBtn" class="checkout-btn">Checkout</button>
+    </div>
+  </aside>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
